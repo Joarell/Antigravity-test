@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Fact Sheets | Minecloud</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- PDF.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fas fa-bolt"></i>
+            <span>minecloud</span>
+        </div>
+
+        <nav class="nav-group">
+            <a href="#" class="nav-item active"><i class="fas fa-folder-open"></i> All Recipes</a>
+            <a href="#" class="nav-item"><i class="fas fa-clock"></i> Recent</a>
+            <a href="#" class="nav-item"><i class="fas fa-heart"></i> Favorites</a>
+            <a href="#" class="nav-item"><i class="fas fa-share-nodes"></i> Shared</a>
+            <a href="#" class="nav-item"><i class="fas fa-tags"></i> Tags</a>
+        </nav>
+
+        <div style="margin-top: auto;">
+            <a href="#" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            <a href="#" class="nav-item"><i class="fas fa-trash"></i> Deleted Files</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <header class="header">
+            <div class="search-bar">
+                <i class="fas fa-search" style="color: #9ca3af;"></i>
+                <input type="text" placeholder="Search anything...">
+            </div>
+            <div class="header-right">
+                <i class="far fa-bell" style="font-size: 1.2rem; cursor: pointer;"></i>
+                <div
+                    style="width: 32px; height: 32px; background: #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-user-circle" style="font-size: 2rem; color: #6b7280;"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-scroll">
+            <nav class="breadcrumb">
+                Recipes <span><i class="fas fa-chevron-right" style="font-size: 0.7rem; margin: 0 4px;"></i></span>
+                Fact Sheets <span><i class="fas fa-chevron-right" style="font-size: 0.7rem; margin: 0 4px;"></i></span>
+                <span>New Recipe</span>
+            </nav>
+
+            <div class="dashboard-title-row">
+                <h1>Create Recipe Fact Sheet</h1>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn-secondary" id="btn-clear">Clear Form</button>
+                    <button class="btn-primary" id="btn-save"><i class="fas fa-plus"></i> Save Recipe</button>
+                </div>
+            </div>
+
+            <form id="recipe-form">
+                <!-- General Info -->
+                <div class="recipe-card">
+                    <h2 class="section-title"><i class="fas fa-info-circle" style="color: var(--accent-blue);"></i>
+                        General Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="recipe-title">Recipe Title</label>
+                            <input type="text" id="recipe-title" placeholder="e.g., Maszeh Specialty Coffee">
+                        </div>
+                        <div class="form-group">
+                            <label for="recipe-category">Category</label>
+                            <select id="recipe-category">
+                                <option value="">Select Category</option>
+                                <option value="Main Course">Main Course</option>
+                                <option value="Beverage">Beverage</option>
+                                <option value="Dessert">Dessert</option>
+                                <option value="Appetizer">Appetizer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="recipe-yield">Yield / Servings</label>
+                            <input type="text" id="recipe-yield" placeholder="e.g., 2 persons">
+                        </div>
+                        <div class="form-group">
+                            <label for="profit-percent">Profit Percent (%)</label>
+                            <input type="number" id="profit-percent" placeholder="e.g., 20">
+                        </div>
+                        <div class="form-group">
+                            <label for="labor-rate">Labor Cost per Minute ($)</label>
+                            <input type="number" id="labor-rate" step="0.01" placeholder="0.50">
+                        </div>
+                        <div class="form-group">
+                            <label for="labor-time-week">Labor Time per Week (min)</label>
+                            <input type="number" id="labor-time-week" placeholder="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="labor-cost-month">Labor Cost per Month ($)</label>
+                            <input type="text" id="labor-cost-month" readonly style="background: #f9fafb;"
+                                placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <div style="display: flex; gap: 12px;">
+                                <div class="form-group" style="flex: 1;">
+                                    <label for="prep-time">Prep Time</label>
+                                    <input type="text" id="prep-time" placeholder="10 min">
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label for="cook-time">Cook Time</label>
+                                    <input type="text" id="cook-time" placeholder="20 min">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ingredients -->
+                <div class="recipe-card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 class="section-title" style="margin-bottom: 0;"><i class="fas fa-list-ul"
+                                style="color: var(--accent-blue);"></i> Ingredients</h2>
+                        <button type="button" class="btn-secondary" id="add-ingredient"
+                            style="padding: 4px 12px; font-size: 0.8rem;">+ Add Line</button>
+                    </div>
+                    <div class="ingredient-header">
+                        <span>Ingredient</span>
+                        <span>Weight (g)</span>
+                        <span>Qty</span>
+                        <span>Price ($)</span>
+                        <span>Total ($)</span>
+                        <span></span>
+                    </div>
+                    <div id="ingredients-container" class="ingredients-list">
+                        <!-- Dynamic rows will be injected here -->
+                    </div>
+                </div>
+
+                <!-- Fixed Costs -->
+                <div class="recipe-card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 class="section-title" style="margin-bottom: 0;"><i class="fas fa-receipt"
+                                style="color: var(--accent-blue);"></i> Fixed Costs</h2>
+                        <button type="button" class="btn-secondary" id="add-fixed-cost"
+                            style="padding: 4px 12px; font-size: 0.8rem;">+ Add Cost</button>
+                    </div>
+                    <div class="fixed-cost-header">
+                        <span>Description</span>
+                        <span>Amount ($)</span>
+                        <span></span>
+                    </div>
+                    <div id="fixed-costs-container" class="ingredients-list">
+                        <!-- Dynamic rows will be injected here -->
+                    </div>
+                </div>
+
+                <!-- Instructions -->
+                <div class="recipe-card">
+                    <h2 class="section-title"><i class="fas fa-utensils" style="color: var(--accent-blue);"></i>
+                        Instructions</h2>
+                    <div class="form-group">
+                        <textarea id="instructions" rows="6"
+                            placeholder="Enter step-by-step instructions (one per line)..."></textarea>
+                    </div>
+                </div>
+            </form>
+
+            <div class="recipe-card"
+                style="background: var(--accent-blue); color: white; display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0; font-size: 1.2rem;">Grand Total (Ingredients + Labor + Fixed)</h2>
+                <div style="font-size: 2rem; font-weight: 800;">$<span id="grand-total">0.00</span></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Right Panel -->
+    <aside class="right-panel">
+        <div class="panel-header">
+            <h3>Import Tool</h3>
+            <i class="fas fa-times" style="cursor: pointer; color: var(--text-muted);"></i>
+        </div>
+        <div class="panel-content">
+            <div class="upload-area" id="drop-zone">
+                <i class="fas fa-file-pdf"></i>
+                <p>Drag and drop recipe PDF here</p>
+                <p>or <strong>Browse files</strong></p>
+                <input type="file" id="pdf-input" accept="application/pdf" style="display: none;">
+            </div>
+
+            <div class="extraction-status">
+                <h4
+                    style="font-size: 0.85rem; margin-bottom: 16px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">
+                    Extraction Progress</h4>
+                <div class="status-item">
+                    <div class="status-icon" id="status-upload"></div>
+                    <span>File Uploaded</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-icon" id="status-parse"></div>
+                    <span>Parsing Text Content</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-icon" id="status-extract"></div>
+                    <span>Extracting Recipe Data</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-icon" id="status-done"></div>
+                    <span>Form Population Complete</span>
+                </div>
+            </div>
+
+            <div id="extraction-feedback"
+                style="margin-top: 24px; font-size: 0.85rem; padding: 12px; border-radius: var(--radius-md); background: #fefce8; border: 1px solid #fef08a; display: none;">
+                <i class="fas fa-exclamation-triangle" style="color: #eab308; margin-right: 8px;"></i>
+                <span id="feedback-text">Please review extracted fields for accuracy.</span>
+            </div>
+        </div>
+    </aside>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
